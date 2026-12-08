@@ -27,27 +27,24 @@ const colorSchema = {
   },
 } as const satisfies HaFormSchema;
 
-export const contentLayoutSchema = (localize: LocalizeFunc) =>
-  ({
-    name: "content_layout",
-    required: true,
-    selector: {
-      select: {
-        mode: "box",
-        options: ["horizontal", "vertical"].map((value) => ({
-          label: localize(
-            `ui.panel.lovelace.editor.card.tile.content_layout_options.${value}`
-          ),
-          value,
-          image: {
-            src: `/static/images/form/tile_content_layout_${value}.svg`,
-            src_dark: `/static/images/form/tile_content_layout_${value}_dark.svg`,
-            flip_rtl: true,
-          },
-        })),
-      },
+export const contentLayoutSchema = {
+  name: "content_layout",
+  required: true,
+  selector: {
+    select: {
+      mode: "box",
+      translation_key: "content_layout",
+      options: ["horizontal", "vertical"].map((value) => ({
+        value,
+        image: {
+          src: `/static/images/form/tile_content_layout_${value}.svg`,
+          src_dark: `/static/images/form/tile_content_layout_${value}_dark.svg`,
+          flip_rtl: true,
+        },
+      })),
     },
-  }) as const satisfies HaFormSchema;
+  },
+} as const satisfies HaFormSchema;
 
 export const displayedElementsSchema = (localize: LocalizeFunc) =>
   ({
@@ -66,10 +63,7 @@ export const displayedElementsSchema = (localize: LocalizeFunc) =>
     },
   }) as const satisfies HaFormSchema;
 
-export const tileContentSchema = (
-  localize: LocalizeFunc,
-  showTimeFormat: boolean
-) =>
+export const tileContentSchema = (showTimeFormat: boolean) =>
   ({
     name: "content",
     flatten: true,
@@ -128,7 +122,7 @@ export const tileContentSchema = (
           ui_time_format: {},
         },
       },
-      contentLayoutSchema(localize),
+      contentLayoutSchema,
     ],
   }) as const satisfies HaFormSchema;
 

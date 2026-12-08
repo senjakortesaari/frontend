@@ -340,6 +340,11 @@
       "text": {
         "empty_value": "(empty value)"
       },
+      "time": {
+        "hour": "Hour",
+        "minute": "Minute",
+        "period": "AM or PM"
+      },
       "timer": {
         "actions": {
           "start": "Start",
@@ -477,6 +482,8 @@
       "and": "and",
       "continue": "Continue",
       "previous": "Previous",
+      "move_up": "Move up",
+      "move_down": "Move down",
       "loading": "Loading",
       "refresh": "Refresh",
       "cancel": "Cancel",
@@ -549,6 +556,11 @@
       "subpage_tabs": "Pages"
     },
     "components": {
+      "markdown": {
+        "footnotes": "Footnotes",
+        "footnote_back_reference": "Back to reference {reference}",
+        "diagram_error": "Couldn't draw this diagram"
+      },
       "safe_area_tool": {
         "title": "Safe area",
         "presets": {
@@ -948,6 +960,15 @@
         },
         "style": "Time format style"
       },
+      "clock-time-format-picker": {
+        "auto": "Use user settings",
+        "formats": {
+          "language": "[%key:ui::panel::profile::time_format::formats::language%]",
+          "system": "[%key:ui::panel::profile::time_format::formats::system%]",
+          "24": "[%key:ui::panel::profile::time_format::formats::24%]",
+          "12": "[%key:ui::panel::profile::time_format::formats::12%]"
+        }
+      },
       "filter-entity-types": {
         "caption": "Type",
         "no_device_class": "No type",
@@ -962,6 +983,12 @@
         "show_results": "Show {number} results",
         "clear_filter": "Clear filter",
         "close_filter": "Close filters",
+        "no_label": "No label",
+        "no_device": "No device",
+        "no_category": "No category",
+        "no_device_class": "No device class",
+        "no_voice_assistant": "No voice assistant",
+        "no_blueprint": "No blueprint",
         "exit_selection_mode": "Exit selection mode",
         "enter_selection_mode": "Enter selection mode",
         "sort_by": "Sort by {sortColumn}",
@@ -2083,8 +2110,33 @@
         "remote": {
           "activity": "Current activity"
         },
-        "restored": {
-          "no_longer_provided": "This entity is no longer being provided by the {integration} integration. If the entity is no longer in use, delete it in settings."
+        "unavailable": {
+          "not_found_title": "Entity not found",
+          "not_found": "Home Assistant doesn't know this entity. It might have been deleted, or its entity ID might have changed.",
+          "not_provided_title": "Entity isn't available",
+          "not_provided": "The {integration} integration isn't providing this entity right now. If you just enabled it, it shows up once the integration has reloaded.",
+          "disabled_title": "Entity is disabled",
+          "disabled_by": {
+            "user": "Home Assistant doesn't track or control this entity while it's disabled. Enable it to use it again.",
+            "integration": "The {integration} integration disables this entity by default. Enable it to use it.",
+            "config_entry": "The {integration} integration entry of this entity is disabled. Enable the entry to use this entity again.",
+            "device": "The device of this entity is disabled. Enable the device to use this entity again."
+          },
+          "integration_state": {
+            "setup_retry": "The {integration} integration can't connect right now and keeps trying.",
+            "setup_error": "The {integration} integration couldn't be set up.",
+            "setup_in_progress": "The {integration} integration is still starting.",
+            "not_loaded": "The {integration} integration isn't loaded.",
+            "no_longer_provided": "The {integration} integration isn't providing this entity. If you just enabled it, it shows up once the integration has reloaded. If you don't use it anymore, you can delete it in the settings."
+          },
+          "details": {
+            "reason": "Reason",
+            "unavailable_since": "Unavailable since",
+            "last_known_state": "Last known state"
+          },
+          "enable_entity": "Enable entity",
+          "open_device": "Open device",
+          "open_integration": "Open integration"
         },
         "vacuum": {
           "status": "Status",
@@ -3405,13 +3457,17 @@
           "state": {
             "update_available": "Update available",
             "updating": "Updating...",
+            "installing": "Installing...",
+            "uninstalling": "Uninstalling...",
             "installed": "Installed",
             "not_installed": "Not installed",
             "not_available": "Not available"
           },
           "installed": {
             "search": "Search {number} {number, plural,\n  one {app}\n  other {apps}\n}",
-            "no_apps": "You don't have any apps installed yet. Click here to browse available apps.",
+            "empty_header": "Install your first app",
+            "empty_text": "Apps run extra software alongside Home Assistant, like a file editor, an MQTT broker, or a media server. Find the ones that fit your home in the app store.",
+            "no_results": "No apps match your search",
             "add_app": "Install app",
             "app_stopped": "App is stopped",
             "app_update_available": "Update available",
@@ -3785,6 +3841,8 @@
             "temperature_entity_description": "Sensor that represents the area temperature.",
             "humidity_entity": "Humidity sensor",
             "humidity_entity_description": "Sensor that represents the area humidity.",
+            "occupancy_entity": "Occupancy sensor",
+            "occupancy_entity_description": "Motion or occupancy sensor that shows whether the area is in use.",
             "related_entities_section": "Related sensors"
           },
           "delete": {
@@ -4805,6 +4863,7 @@
             "dismiss_failed": "Couldn't dismiss this meter",
             "dismiss_all": "Dismiss all",
             "dismiss_all_failed": "Couldn't dismiss these meters",
+            "show_more": "Show {count} more",
             "show_dismissed": "Show dismissed meters ({count})",
             "hide_dismissed": "Hide dismissed meters",
             "dismissed": "Dismissed",
@@ -6072,8 +6131,8 @@
             "alias": "Name",
             "automation_alias": "Automation name",
             "automation_settings": "Automation settings",
-            "move_up": "Move up",
-            "move_down": "Move down",
+            "move_up": "[%key:ui::common::move_up%]",
+            "move_down": "[%key:ui::common::move_down%]",
             "collapse_all": "Collapse all",
             "expand_all": "Expand all",
             "description": {
@@ -8562,9 +8621,82 @@
           "status_online": "Online",
           "status_offline": "Offline",
           "my_network_title": "My network",
+          "show_map": "Show map",
           "devices": "{count, plural,\n  one {# device}\n  other {# devices}\n}",
           "device_count": "{count, plural,\n  one {# device}\n  other {# devices}\n}",
           "entity_count": "{count, plural,\n  one {# entity}\n  other {# entities}\n}",
+          "visualization": {
+            "header": "MQTT map",
+            "toggle_tree_layout": "Tree view",
+            "show_more_info": "Show more info",
+            "go_to_device": "Go to device",
+            "show_config": "Show configuration",
+            "not_loaded": "MQTT is not loaded.",
+            "not_supported": "This version of Home Assistant does not support the MQTT map yet.",
+            "broker": "Broker",
+            "connected": "Connected",
+            "disconnected": "Disconnected",
+            "source": "Source",
+            "source_yaml": "YAML",
+            "source_discovery": "Other discovered",
+            "source_subentries": "Added in the UI",
+            "device": "Device",
+            "child_device": "Child device",
+            "no_linked_device": "No linked device",
+            "entity": "Entity",
+            "artifact_device_trigger": "Device trigger",
+            "artifact_tag": "Tag",
+            "subscribe_topic": "Subscribed topic",
+            "publish_topic": "Published topic",
+            "unavailable": "Unavailable",
+            "version": "Version",
+            "topic_count": "{count, plural,\n  one {# topic}\n  other {# topics}\n}",
+            "select_topic": "Select to show live messages",
+            "state": "State",
+            "node_id": "Node ID",
+            "last_received": "Last received",
+            "last_sent": "Last sent",
+            "config_view": {
+              "discovery_topic": "Discovery topic",
+              "device_discovery_topic": "Device discovery topic",
+              "origin": "Origin",
+              "support": "Support",
+              "show_as_yaml": "Show as YAML",
+              "copy_config": "Copy configuration",
+              "device_config": "Device configuration",
+              "device_discovery_payload": "Device discovery payload",
+              "discovery_payload": "Discovery payload",
+              "entity_config": "Entity configuration",
+              "copy_discovery_topic": "Copy discovery topic",
+              "no_config": "There is no known configuration for this item.",
+              "no_unique_id": "The configuration cannot be shown, because this entity has no unique_id in YAML.",
+              "yaml_device": "This device is set up in the YAML configuration of its entities.",
+              "subentry_device": "This device was added in the UI.",
+              "reconfigure_subentry": "Reconfigure device",
+              "load_failed": "The configuration could not be loaded."
+            },
+            "topic_view": {
+              "listening": "Listening at QoS {qos}",
+              "qos": "QoS {qos}",
+              "not_listening": "Not listening",
+              "live": "Live",
+              "messages": "{count, plural,\n  one {# message}\n  other {# messages}\n}",
+              "no_messages": "No messages received yet. New messages show up here live.",
+              "no_messages_sent": "No messages sent yet. New messages show up here live.",
+              "retained": "Retained",
+              "payload": "Payload",
+              "pretty_print": "Format JSON",
+              "copy_payload": "Copy payload",
+              "changes": "Changes from the previous message",
+              "no_previous": "There is no previous message to compare with.",
+              "unchanged": "The payload did not change.",
+              "change_added": "Added",
+              "change_removed": "Removed",
+              "change_changed": "Changed",
+              "change_previous": "Previous",
+              "change_current": "Current"
+            }
+          },
           "description_publish": "Publish a packet",
           "topic": "Topic",
           "payload": "Payload (template allowed)",
@@ -11373,7 +11505,44 @@
               "clear_color_helper": "Used when the entity isn't in an alert state. The background doesn't pulse.",
               "pulse": "Pulse",
               "pulse_helper": "Animates the colored background while the entity is in an alert state. When reduced motion is on, the background stays tinted instead.",
-              "alert_section": "Alert"
+              "alert_section": "Alert",
+              "sections": {
+                "alert": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::alert::alert_section%]"
+                },
+                "content": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::generic::content%]"
+                },
+                "interactions": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::generic::interactions%]"
+                }
+              },
+              "data": {
+                "entity": "[%key:ui::panel::lovelace::editor::card::generic::entity%]",
+                "clear_color": "[%key:ui::panel::lovelace::editor::card::alert::clear_color%]",
+                "alert_color": "[%key:ui::panel::lovelace::editor::card::alert::alert_color%]",
+                "pulse": "[%key:ui::panel::lovelace::editor::card::alert::pulse%]",
+                "name": "[%key:ui::panel::lovelace::editor::card::generic::name%]",
+                "icon": "[%key:ui::panel::lovelace::editor::card::generic::icon%]",
+                "hide_state": "[%key:ui::panel::lovelace::editor::card::tile::hide_state%]",
+                "content_layout": "[%key:ui::panel::lovelace::editor::card::tile::content_layout%]",
+                "tap_action": "[%key:ui::panel::lovelace::editor::card::generic::tap_action%]",
+                "hold_action": "[%key:ui::panel::lovelace::editor::card::generic::hold_action%]",
+                "double_tap_action": "[%key:ui::panel::lovelace::editor::card::generic::double_tap_action%]"
+              },
+              "data_description": {
+                "clear_color": "[%key:ui::panel::lovelace::editor::card::alert::clear_color_helper%]",
+                "alert_color": "[%key:ui::panel::lovelace::editor::card::alert::alert_color_helper%]",
+                "pulse": "[%key:ui::panel::lovelace::editor::card::alert::pulse_helper%]"
+              },
+              "selector": {
+                "content_layout": {
+                  "options": {
+                    "horizontal": "[%key:ui::panel::lovelace::editor::card::tile::content_layout_options::horizontal%]",
+                    "vertical": "[%key:ui::panel::lovelace::editor::card::tile::content_layout_options::vertical%]"
+                  }
+                }
+              }
             },
             "area": {
               "name": "Area",
@@ -11396,7 +11565,63 @@
                 "picture": "Area picture",
                 "camera": "Camera feed"
               },
-              "image_tap_action": "Image tap behavior"
+              "image_tap_action": "Image tap behavior",
+              "sections": {
+                "content": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::generic::content%]"
+                },
+                "interactions": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::generic::interactions%]"
+                }
+              },
+              "data": {
+                "area": "[%key:ui::panel::lovelace::editor::card::area::name%]",
+                "name": "[%key:ui::panel::lovelace::editor::card::generic::name%]",
+                "color": "[%key:ui::panel::lovelace::editor::card::tile::color%]",
+                "display_type": "[%key:ui::panel::lovelace::editor::card::area::display_type%]",
+                "content_layout": "[%key:ui::panel::lovelace::editor::card::tile::content_layout%]",
+                "camera_view": "[%key:ui::panel::lovelace::editor::card::generic::camera_view%]",
+                "alert_classes": "[%key:ui::panel::lovelace::editor::card::area::alert_classes%]",
+                "sensor_classes": "[%key:ui::panel::lovelace::editor::card::area::sensor_classes%]",
+                "tap_action": "[%key:ui::panel::lovelace::editor::card::generic::tap_action%]",
+                "image_tap_action": "[%key:ui::panel::lovelace::editor::card::area::image_tap_action%]",
+                "features_position": "[%key:ui::panel::lovelace::editor::card::tile::features_position%]"
+              },
+              "data_description": {
+                "alert_classes": "[%key:ui::panel::lovelace::editor::card::area::alert_classes_helper%]"
+              },
+              "selector": {
+                "display_type": {
+                  "options": {
+                    "compact": "[%key:ui::panel::lovelace::editor::card::area::display_type_options::compact%]",
+                    "icon": "[%key:ui::panel::lovelace::editor::card::area::display_type_options::icon%]",
+                    "picture": "[%key:ui::panel::lovelace::editor::card::area::display_type_options::picture%]",
+                    "camera": "[%key:ui::panel::lovelace::editor::card::area::display_type_options::camera%]"
+                  }
+                },
+                "content_layout": {
+                  "options": {
+                    "horizontal": "[%key:ui::panel::lovelace::editor::card::tile::content_layout_options::horizontal%]",
+                    "vertical": "[%key:ui::panel::lovelace::editor::card::tile::content_layout_options::vertical%]"
+                  }
+                },
+                "camera_view": {
+                  "options": {
+                    "auto": "[%key:ui::panel::lovelace::editor::card::generic::camera_view_options::auto%]",
+                    "live": "[%key:ui::panel::lovelace::editor::card::generic::camera_view_options::live%]"
+                  }
+                },
+                "features_position": {
+                  "options": {
+                    "bottom": "[%key:ui::panel::lovelace::editor::card::tile::features_position_options::bottom%]",
+                    "inline": "[%key:ui::panel::lovelace::editor::card::tile::features_position_options::inline%]"
+                  },
+                  "options_description": {
+                    "bottom": "[%key:ui::panel::lovelace::editor::card::tile::features_position_options::bottom_description%]",
+                    "inline": "[%key:ui::panel::lovelace::editor::card::tile::features_position_options::inline_description%]"
+                  }
+                }
+              }
             },
             "calendar": {
               "name": "Calendar",
@@ -11516,7 +11741,58 @@
                 "red": "Red",
                 "yellow": "Yellow"
               },
-              "description": "This card is a basic card that allows visually seeing sensor data."
+              "description": "This card is a basic card that allows visually seeing sensor data.",
+              "sections": {
+                "interactions": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::generic::interactions%]"
+                }
+              },
+              "data": {
+                "entity": "[%key:ui::panel::lovelace::editor::card::generic::entity%]",
+                "attribute": "[%key:ui::panel::lovelace::editor::card::generic::attribute%]",
+                "name": "[%key:ui::panel::lovelace::editor::card::generic::name%]",
+                "unit": "[%key:ui::panel::lovelace::editor::card::generic::unit%]",
+                "theme": "[%key:ui::panel::lovelace::editor::card::generic::theme%]",
+                "min": "[%key:ui::panel::lovelace::editor::card::generic::minimum%]",
+                "max": "[%key:ui::panel::lovelace::editor::card::generic::maximum%]",
+                "needle": "[%key:ui::panel::lovelace::editor::card::gauge::needle_gauge%]",
+                "color_mode": "[%key:ui::panel::lovelace::editor::card::gauge::color_mode%]",
+                "color": "[%key:ui::panel::lovelace::editor::card::tile::color%]",
+                "segments": "[%key:ui::panel::lovelace::editor::card::gauge::segments%]",
+                "green": "[%key:ui::panel::lovelace::editor::card::gauge::severity::green%]",
+                "yellow": "[%key:ui::panel::lovelace::editor::card::gauge::severity::yellow%]",
+                "red": "[%key:ui::panel::lovelace::editor::card::gauge::severity::red%]",
+                "tap_action": "[%key:ui::panel::lovelace::editor::card::generic::tap_action%]",
+                "hold_action": "[%key:ui::panel::lovelace::editor::card::generic::hold_action%]",
+                "double_tap_action": "[%key:ui::panel::lovelace::editor::card::generic::double_tap_action%]"
+              },
+              "selector": {
+                "color_mode": {
+                  "options": {
+                    "color": "[%key:ui::panel::lovelace::editor::card::gauge::color_mode_options::color%]",
+                    "severity": "[%key:ui::panel::lovelace::editor::card::gauge::color_mode_options::severity%]",
+                    "segments": "[%key:ui::panel::lovelace::editor::card::gauge::color_mode_options::segments%]"
+                  }
+                },
+                "color": {
+                  "options": {
+                    "default": "[%key:ui::panel::lovelace::editor::card::gauge::color_default%]"
+                  }
+                },
+                "segments": {
+                  "fields": {
+                    "from": {
+                      "name": "[%key:ui::panel::lovelace::editor::card::gauge::segment::from%]"
+                    },
+                    "color": {
+                      "name": "[%key:ui::panel::lovelace::editor::card::tile::color%]"
+                    },
+                    "label": {
+                      "name": "[%key:ui::panel::lovelace::editor::card::gauge::segment::label%]"
+                    }
+                  }
+                }
+              }
             },
             "glance": {
               "name": "Glance",
@@ -11893,7 +12169,51 @@
               "card_description": "Description",
               "text": "Text",
               "content_layout": "[%key:ui::panel::lovelace::editor::card::tile::content_layout%]",
-              "additional_interactions": "Additional interactions"
+              "additional_interactions": "Additional interactions",
+              "sections": {
+                "content": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::generic::content%]"
+                },
+                "additional_interactions": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::shortcut::additional_interactions%]"
+                }
+              },
+              "data": {
+                "tap_action": "[%key:ui::panel::lovelace::editor::card::generic::tap_action%]",
+                "label": "[%key:ui::panel::lovelace::editor::card::shortcut::label%]",
+                "description": "[%key:ui::panel::lovelace::editor::card::shortcut::card_description%]",
+                "icon": "[%key:ui::panel::lovelace::editor::card::generic::icon%]",
+                "color": "[%key:ui::panel::lovelace::editor::card::tile::color%]",
+                "content_layout": "[%key:ui::panel::lovelace::editor::card::tile::content_layout%]",
+                "hold_action": "[%key:ui::panel::lovelace::editor::card::generic::hold_action%]",
+                "double_tap_action": "[%key:ui::panel::lovelace::editor::card::generic::double_tap_action%]"
+              },
+              "selector": {
+                "content_layout": {
+                  "options": {
+                    "horizontal": "[%key:ui::panel::lovelace::editor::card::tile::content_layout_options::horizontal%]",
+                    "vertical": "[%key:ui::panel::lovelace::editor::card::tile::content_layout_options::vertical%]"
+                  }
+                }
+              }
+            },
+            "fire-risk": {
+              "name": "Fire risk",
+              "description": "Display fire risk information on a map.",
+              "risk_level": "Risk level",
+              "fire_weather_index": "Fire Weather Index",
+              "unavailable": "Unavailable",
+              "unknown": "Unknown",
+              "data_unavailable": "Fire risk data unavailable",
+              "location_unavailable": "Location unavailable",
+              "risk_levels": {
+                "very_low": "Very low",
+                "low": "Low",
+                "moderate": "Moderate",
+                "high": "High",
+                "very_high": "Very high",
+                "extreme": "Extreme"
+              }
             },
             "map": {
               "name": "Map",
@@ -12006,13 +12326,6 @@
                 }
               },
               "time_format": "[%key:ui::panel::profile::time_format::dropdown_label%]",
-              "time_formats": {
-                "auto": "Use user settings",
-                "language": "[%key:ui::panel::profile::time_format::formats::language%]",
-                "system": "[%key:ui::panel::profile::time_format::formats::system%]",
-                "24": "[%key:ui::panel::profile::time_format::formats::24%]",
-                "12": "[%key:ui::panel::profile::time_format::formats::12%]"
-              },
               "time_zone": "[%key:ui::panel::profile::time_zone::dropdown_label%]",
               "time_zones": {
                 "auto": "Use user settings"
@@ -12140,7 +12453,31 @@
               },
               "description": "This card gives you a quick overview of a sensor's state with an optional graph to visualize change over time.",
               "limit_min": "Minimum value",
-              "limit_max": "Maximum value"
+              "limit_max": "Maximum value",
+              "data": {
+                "entity": "[%key:ui::panel::lovelace::editor::card::generic::entity%]",
+                "name": "[%key:ui::panel::lovelace::editor::card::generic::name%]",
+                "icon": "[%key:ui::panel::lovelace::editor::card::generic::icon%]",
+                "color": "[%key:ui::panel::lovelace::editor::card::tile::color%]",
+                "graph": "[%key:ui::panel::lovelace::editor::card::sensor::graph_type%]",
+                "unit": "[%key:ui::panel::lovelace::editor::card::generic::unit%]",
+                "detail": "[%key:ui::panel::lovelace::editor::card::sensor::show_more_detail%]",
+                "theme": "[%key:ui::panel::lovelace::editor::card::generic::theme%]",
+                "hours_to_show": "[%key:ui::panel::lovelace::editor::card::generic::hours_to_show%]",
+                "min": "[%key:ui::panel::lovelace::editor::card::sensor::limit_min%]",
+                "max": "[%key:ui::panel::lovelace::editor::card::sensor::limit_max%]"
+              },
+              "data_description": {
+                "color": "[%key:ui::panel::lovelace::editor::card::tile::color_helper%]"
+              },
+              "selector": {
+                "graph": {
+                  "options": {
+                    "none": "[%key:ui::panel::lovelace::editor::card::sensor::graph_options::none%]",
+                    "line": "[%key:ui::panel::lovelace::editor::card::sensor::graph_options::line%]"
+                  }
+                }
+              }
             },
             "timer-list": {
               "name": "Timer list",
@@ -12200,6 +12537,54 @@
               "content_layout_options": {
                 "horizontal": "Horizontal",
                 "vertical": "Vertical"
+              },
+              "sections": {
+                "content": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::generic::content%]"
+                },
+                "interactions": {
+                  "name": "[%key:ui::panel::lovelace::editor::card::generic::interactions%]"
+                }
+              },
+              "data": {
+                "entity": "[%key:ui::panel::lovelace::editor::card::generic::entity%]",
+                "name": "[%key:ui::panel::lovelace::editor::card::generic::name%]",
+                "icon": "[%key:ui::panel::lovelace::editor::card::generic::icon%]",
+                "color": "[%key:ui::panel::lovelace::editor::card::tile::color%]",
+                "show_entity_picture": "[%key:ui::panel::lovelace::editor::card::tile::show_entity_picture%]",
+                "hide_state": "[%key:ui::panel::lovelace::editor::card::tile::hide_state%]",
+                "state_content": "[%key:ui::panel::lovelace::editor::card::tile::state_content%]",
+                "time_format": "[%key:ui::panel::lovelace::editor::card::generic::time_format%]",
+                "content_layout": "[%key:ui::panel::lovelace::editor::card::tile::content_layout%]",
+                "tap_action": "[%key:ui::panel::lovelace::editor::card::generic::tap_action%]",
+                "icon_tap_action": "[%key:ui::panel::lovelace::editor::card::tile::icon_tap_action%]",
+                "hold_action": "[%key:ui::panel::lovelace::editor::card::generic::hold_action%]",
+                "icon_hold_action": "[%key:ui::panel::lovelace::editor::card::tile::icon_hold_action%]",
+                "double_tap_action": "[%key:ui::panel::lovelace::editor::card::generic::double_tap_action%]",
+                "icon_double_tap_action": "[%key:ui::panel::lovelace::editor::card::tile::icon_double_tap_action%]",
+                "features_position": "[%key:ui::panel::lovelace::editor::card::tile::features_position%]"
+              },
+              "data_description": {
+                "color": "[%key:ui::panel::lovelace::editor::card::tile::color_helper%]",
+                "features_position": "[%key:ui::panel::lovelace::editor::card::tile::features_position_helper_vertical%]"
+              },
+              "selector": {
+                "content_layout": {
+                  "options": {
+                    "horizontal": "[%key:ui::panel::lovelace::editor::card::tile::content_layout_options::horizontal%]",
+                    "vertical": "[%key:ui::panel::lovelace::editor::card::tile::content_layout_options::vertical%]"
+                  }
+                },
+                "features_position": {
+                  "options": {
+                    "bottom": "[%key:ui::panel::lovelace::editor::card::tile::features_position_options::bottom%]",
+                    "inline": "[%key:ui::panel::lovelace::editor::card::tile::features_position_options::inline%]"
+                  },
+                  "options_description": {
+                    "bottom": "[%key:ui::panel::lovelace::editor::card::tile::features_position_options::bottom_description%]",
+                    "inline": "[%key:ui::panel::lovelace::editor::card::tile::features_position_options::inline_description%]"
+                  }
+                }
               }
             },
             "vertical-stack": {
@@ -12480,6 +12865,10 @@
                   "decrement": "Decrement",
                   "reset": "Reset"
                 }
+              },
+              "time-set": {
+                "label": "Set time",
+                "time_format": "[%key:ui::panel::profile::time_format::dropdown_label%]"
               },
               "timer-actions": {
                 "label": "Timer actions",
@@ -13359,6 +13748,7 @@
           "address_label": "Search address",
           "search_results": "Search results",
           "selected_location": "Selected {location}",
+          "location_detected": "Detected your location by IP address",
           "button_detect": "Detect",
           "finish": "Next"
         },
